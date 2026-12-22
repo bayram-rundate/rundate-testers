@@ -6,8 +6,8 @@ This build talks to a separate TEST backend with fake data only. The other runne
 you see are fake profiles; nobody real is on the other side.
 
 ## Your account
-- Sign up with e-mail only. Address: `tester-<your persona id>-<4 random digits>@rundateapp.com`
-  (e.g. `tester-elif-4821@rundateapp.com`). Password: `RunDateTest-2026!`
+- Sign up with e-mail only. Address: `tester-<your persona id>-<4 random digits>@example.com`
+  (e.g. `tester-elif-4821@example.com`). Password: `RunDateTest-2026!`
 - No e-mail confirmation is needed in this test build.
 - Never use Google or Apple sign-in.
 
