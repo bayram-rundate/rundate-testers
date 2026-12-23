@@ -61,6 +61,12 @@ if [ -n "${NETWORK:-}" ]; then
   fi
 fi
 adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
+# A real phone reports its position again and again; one fix before launch is not enough
+# for apps that ask for a fresh position later (the fused provider waits for a new fix and
+# never gets one). Repeat it every 3 s until this script ends.
+( while sleep 3; do adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1 || break; done ) &
+GEO_LOOP=$!
+trap 'kill "$GEO_LOOP" 2>/dev/null' EXIT
 # The state the app needs before it opens, from fixtures/ (docs/fixtures.md). A file that is not valid stops here
 python3 scripts/fixtures.py state --app-id "$APP_ID" --platform android || exit 1
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
