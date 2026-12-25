@@ -26,6 +26,14 @@ you see are fake profiles; nobody real is on the other side.
    plans do not load, report it once and move on.
 6. Settings and profile: change one thing that matters to your persona (language, text,
    who can see you, hidden mode, distance). Hidden mode needs Gold: check the app says so.
+7. Profile details: in Edit profile, enter your height, pick up to 3 profile questions,
+   answer them and save. Check that they show on your Profile and that the "complete your
+   profile" card updates. Try a height of 300 and an empty answer: the app should stop
+   you with a clear message. The best times card should explain how to get a time (you
+   have no runs).
+8. Quiet screens: look at Matches, Likes and Events while they are empty, and at the
+   token store and the paywall header. Report cut or overlapping text, and motion that
+   stutters or never stops on a screen you are reading.
 
 ## Out of scope: do not report
 - Purchases failing or no products (store keys are not set in this build).
