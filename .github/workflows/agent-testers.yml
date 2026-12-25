@@ -198,7 +198,7 @@ jobs:
   build-ios:
     needs: plan
     if: needs.plan.outputs.ios != '[]'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -415,7 +415,7 @@ jobs:
 
   ios:
     needs: [plan, build-ios]
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -447,7 +447,7 @@ jobs:
         run: npm install -g --silent @google/gemini-cli@0.74.1   # the version tested with scripts/gemini_agent.py
       - name: OpenCode (model opencode:<provider>/<model>)
         if: startsWith(inputs.model, 'opencode')
-        # the same pinned version as the Android job, in its build for Apple silicon (macos-15 runners)
+        # the same pinned version as the Android job, in its build for Apple silicon (macos-26 runners)
         env:
           OPENCODE_VERSION: 2.6.4
           OPENCODE_SHA256: 48cf893a28a3df18c03a541a2174dfe35fd0cdb316ceb841544500bcfaafc197
